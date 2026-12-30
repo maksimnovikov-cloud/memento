@@ -252,12 +252,12 @@ def main(argv=None):
         rows, errors = captures(web(args.target), args.start, args.end, args.sources.split(","))
         last, versions = {}, []
         for r in rows:  # index only: a new content hash means the page file changed
-            if r.get("digest") != last.get(r["source"]):
+            if r["source"] not in last or r.get("digest") != last[r["source"]]:
                 versions.append({"date": r["timestamp"][:8], "link": link(r)})
                 last[r["source"]] = r.get("digest")
         print(json.dumps({"versions": len(versions), "shown": versions[-100:], "errors": errors}, indent=1))
     elif args.command == "compare":
-        args.step, args.live_only = max(1, args.end - args.start), False
+        args.step = max(1, args.end - args.start)
         args.chars = 10**7
         result = timeline(web(args.target), args)
         items = [i for i in result["results"] if i["year"] in (args.start, args.end, "live")]

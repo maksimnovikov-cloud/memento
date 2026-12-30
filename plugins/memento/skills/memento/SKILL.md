@@ -15,7 +15,7 @@ Run it with the path to this skill's folder.
     # which pages did the site have? (index only, cheap)
     python scripts/memento.py captures example.com --match domain --filter 'price|pricing|about'
 
-    # when did this page change? (index only)
+    # when did this page change? (index only, monthly at most for Wayback)
     python scripts/memento.py changes example.com/about
 
     # what differs between two years
