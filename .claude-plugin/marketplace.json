@@ -1,0 +1,8 @@
+{
+  "name": "memento-web",
+  "description": "Research how web pages changed over time",
+  "owner": { "name": "maksimnovikov-cloud" },
+  "plugins": [
+    { "name": "memento", "source": "./plugins/memento", "description": "Track how pages, prices and tariffs changed, using public web archives" }
+  ]
+}
