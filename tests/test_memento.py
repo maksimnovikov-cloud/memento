@@ -43,4 +43,8 @@ with open(tmp + "/t.csv", "w") as f:
 batch = ["batch", tmp + "/t.csv", "--out", tmp + "/r.jsonl", "--from", "2012", "--to", "2012"]
 run(*batch); run(*batch)
 assert len(open(tmp + "/r.jsonl").readlines()) == 1, "batch must resume"
+d = run("compare", "b.test/card", "--from", "2012", "--to", "2026")
+assert "-" in d and "$1" in d and "$5" in d, d
+c = json.loads(run("changes", "b.test/card", "--sources", "wayback"))
+assert c["versions"] >= 1, c
 print("all tests passed")

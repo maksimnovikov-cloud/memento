@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Memento: how did this page change over time?"""
-import argparse, csv, datetime, gzip, hashlib, io, json, os, re, shutil, subprocess, sys, time, zlib
+import argparse, csv, datetime, difflib, gzip, hashlib, io, json, os, re, shutil, subprocess, sys, time, zlib
 import urllib.error, urllib.parse, urllib.request
 from html.parser import HTMLParser
 
@@ -184,7 +184,7 @@ def timeline(url, args):
                 body = excerpt(to_text(raw), args.pattern, args.context, args.chars)
                 item = {"year": year, "status": "ok" if body else "no keyword match",
                         "date": r["timestamp"][:8], "source": r["source"], "link": link(r)}
-                if body and body == previous:
+                if body and body == previous and args.command != "compare":
                     item["text"] = "(same as previous)"
                 elif body:
                     item["text"] = previous = body
@@ -210,7 +210,7 @@ def complete(result):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="memento")
-    ap.add_argument("command", choices=["captures", "timeline", "batch", "inflation"])
+    ap.add_argument("command", choices=["captures", "changes", "timeline", "compare", "batch", "inflation"])
     ap.add_argument("target", help="URL, CSV file (batch) or country code (inflation)")
     ap.add_argument("--from", dest="start", type=int, default=2008)
     ap.add_argument("--to", dest="end", type=int, default=datetime.date.today().year)
@@ -248,6 +248,26 @@ def main(argv=None):
         for u, years in list(by_url.items())[:100]:
             print(f"{min(years)}-{max(years)}  {u}")
         print(json.dumps({"urls": len(by_url), "shown": min(len(by_url), 100), "errors": errors}))
+    elif args.command == "changes":
+        rows, errors = captures(web(args.target), args.start, args.end, args.sources.split(","))
+        last, versions = {}, []
+        for r in rows:  # index only: a new content hash means the page file changed
+            if r.get("digest") != last.get(r["source"]):
+                versions.append({"date": r["timestamp"][:8], "link": link(r)})
+                last[r["source"]] = r.get("digest")
+        print(json.dumps({"versions": len(versions), "shown": versions[-100:], "errors": errors}, indent=1))
+    elif args.command == "compare":
+        args.step, args.live_only = max(1, args.end - args.start), False
+        args.chars = 10**7
+        result = timeline(web(args.target), args)
+        items = [i for i in result["results"] if i["year"] in (args.start, args.end, "live")]
+        old, new = items[0], items[-1]
+        if old is new or old["status"] != "ok" or new["status"] != "ok":
+            print(json.dumps(result, ensure_ascii=False, indent=1))
+        else:
+            diff = difflib.unified_diff(old["text"].splitlines(), new["text"].splitlines(),
+                                        old["link"], new["link"], n=args.context, lineterm="")
+            print("\n".join(diff)[:12000] or "No text difference")
     elif args.command == "timeline":
         args.pattern or args.full or print("Tip: pass --grep to save tokens", file=sys.stderr)
         print(json.dumps(timeline(web(args.target), args), ensure_ascii=False, indent=1))

@@ -1,6 +1,6 @@
 {
   "name": "memento",
   "version": "0.1.0",
-  "description": "Track how pages, prices and tariffs changed, using public web archives",
+  "description": "Explore the past of any web page and track how it changed, using public web archives",
   "license": "MIT"
 }
