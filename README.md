@@ -11,6 +11,18 @@
   <b>English</b> · <a href="README.ru.md">Русский</a>
 </p>
 
+## Real example
+
+*"How did the GitHub home page change since 2012?"* A shortened, translated answer from a live run:
+
+| Snapshot | Headline | What the page said |
+|---|---|---|
+| [2012](https://web.archive.org/web/20120612150442/https://github.com/) | GitHub is the best way to collaborate with others | Explains what git is; public repositories are free |
+| [2016](https://web.archive.org/web/20160602012102/https://github.com/) | How people build software | Unlimited private repositories on paid plans |
+| [2020](https://web.archive.org/web/20200601004049/https://github.com/) | Built for developers | 50M developers; more focus on Enterprise |
+| [2024](https://web.archive.org/web/20240601000114/https://github.com/) | Let's build from here | Copilot comes first; 100M+ developers |
+| [2026](https://web.archive.org/web/20260601001858/https://github.com/) | The future of building happens together | Developers, agents and code on one platform |
+
 ## Install
 
 ```bash
@@ -54,7 +66,8 @@ The skill runs these for you; you can also run them yourself from
 
 ## Status and limits
 
-**Early release (v0.1).** Tested against a fake archive; not yet verified on live sites.
+**Early release (v0.1).** It works: a yearly timeline from the Wayback Machine has been run on a live site.
+Other commands and sources are covered by offline tests only so far.
 Bug reports are welcome in [Issues](https://github.com/maksimnovikov-cloud/memento/issues).
 
 - No snapshot does not mean the page never existed.

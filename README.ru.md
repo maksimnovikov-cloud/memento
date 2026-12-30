@@ -6,6 +6,18 @@
 
 Скилл для Claude Code: что было на любой странице раньше и как она менялась.
 
+## Живой пример
+
+*«Как менялась главная страница GitHub с 2012 года?»* Сокращённый ответ из настоящего запуска:
+
+| Снимок | Заголовок | Что было на странице |
+|---|---|---|
+| [2012](https://web.archive.org/web/20120612150442/https://github.com/) | GitHub is the best way to collaborate with others | Объясняется, что такое git; публичные репозитории бесплатны |
+| [2016](https://web.archive.org/web/20160602012102/https://github.com/) | How people build software | Безлимитные приватные репозитории на платных планах |
+| [2020](https://web.archive.org/web/20200601004049/https://github.com/) | Built for developers | 50 млн разработчиков; больше внимания Enterprise |
+| [2024](https://web.archive.org/web/20240601000114/https://github.com/) | Let's build from here | Copilot на первом месте; 100+ млн разработчиков |
+| [2026](https://web.archive.org/web/20260601001858/https://github.com/) | The future of building happens together | Разработчики, агенты и код на одной платформе |
+
 ## Установка
 
 ```bash
@@ -25,7 +37,8 @@ claude plugin install memento@memento-web
 
 ## Статус
 
-**Ранняя версия 0.1.** Проверена на поддельном архиве, на настоящих сайтах ещё нет.
+**Ранняя версия 0.1.** Работает: хронология по годам из Wayback Machine проверена на настоящем сайте.
+Остальные команды и источники пока проверены только офлайн-тестами.
 Нет снимка не значит, что страницы не было.
 
 Автор: **Maksim Novikov**. Лицензия MIT.
