@@ -4,6 +4,12 @@ Explore the past of any web page and track how it changed, using public web arch
 Ask in plain language, for example "What changed in these terms since 2018?" or
 "Find the article they deleted". Answers come with dates, quotes and snapshot links.
 
+## Install
+
+```
+/plugin install memento --marketplace maksimnovikov-cloud/memento
+```
+
 ## What it runs and connects to
 
 The skill runs one Python 3 script (standard library only) on your machine. It sends requests to:
