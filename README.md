@@ -4,7 +4,7 @@
 
 <p align="center">
   <b>The web forgets. Your agent doesn't have to.</b><br>
-  A Claude Code skill to explore the past of any web page and track how it changed.
+  A Claude Code and Codex skill to explore the past of any web page and track how it changed.
 </p>
 
 <p align="center">
@@ -25,10 +25,22 @@
 
 ## Install
 
+**Claude Code**
+
 ```bash
 claude plugin marketplace add maksimnovikov-cloud/memento
 claude plugin install memento@memento-web
 ```
+
+**Codex**
+
+```bash
+codex plugin marketplace add maksimnovikov-cloud/memento
+codex plugin add memento@memento-web
+```
+
+Start a new session after installing. Codex may block network access in its sandbox:
+approve it when asked, the archives cannot be reached without it.
 
 You need Python 3 and internet access. To read PDFs, install `pdftotext` or `pypdf`.
 

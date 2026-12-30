@@ -4,7 +4,7 @@
 
 <p align="center"><a href="README.md">English</a> · <b>Русский</b></p>
 
-Скилл для Claude Code: что было на любой странице раньше и как она менялась.
+Скилл для Claude Code и Codex: что было на любой странице раньше и как она менялась.
 
 ## Живой пример
 
@@ -20,10 +20,22 @@
 
 ## Установка
 
+**Claude Code**
+
 ```bash
 claude plugin marketplace add maksimnovikov-cloud/memento
 claude plugin install memento@memento-web
 ```
+
+**Codex**
+
+```bash
+codex plugin marketplace add maksimnovikov-cloud/memento
+codex plugin add memento@memento-web
+```
+
+После установки начните новую сессию. Codex может закрывать доступ в сеть:
+разрешите его, когда спросит, без этого архивы недоступны.
 
 Нужны Python 3 и интернет. Для PDF: `pdftotext` или `pypdf`.
 

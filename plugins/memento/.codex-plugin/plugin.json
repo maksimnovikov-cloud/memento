@@ -1,0 +1,11 @@
+{
+  "name": "memento",
+  "version": "0.1.0",
+  "description": "Explore the past of any web page and track how it changed, using public web archives",
+  "author": { "name": "Maksim Novikov", "url": "https://github.com/maksimnovikov-cloud" },
+  "homepage": "https://github.com/maksimnovikov-cloud/memento",
+  "repository": "https://github.com/maksimnovikov-cloud/memento",
+  "license": "MIT",
+  "keywords": ["web-archive", "wayback-machine", "research"],
+  "skills": "./skills/"
+}
