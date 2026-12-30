@@ -1,44 +1,73 @@
-# Memento
+<p align="center">
+  <img src="assets/banner.png" alt="Memento: time travel for your AI agent" width="100%">
+</p>
 
-Скилл для Claude Code: что было на любой странице раньше и как она менялась.
-*A Claude Code skill to explore the past of any web page and track how it changed.*
+<p align="center">
+  <b>The web forgets. Your agent doesn't have to.</b><br>
+  A Claude Code skill to explore the past of any web page and track how it changed.
+</p>
 
-Статус: **0.1, ранняя версия.** Проверена тестами на поддельном архиве; на настоящих
-сайтах ещё не проверялась.
+<p align="center">
+  <b>English</b> · <a href="README.ru.md">Русский</a>
+</p>
 
-## Установка
+## Install
 
-    claude plugin marketplace add maksimnovikov-cloud/memento
-    claude plugin install memento@memento-web
+```bash
+claude plugin marketplace add maksimnovikov-cloud/memento
+claude plugin install memento@memento-web
+```
 
-Нужны Python 3 и доступ в интернет. Для PDF: `pdftotext` или `pypdf`.
+You need Python 3 and internet access. To read PDFs, install `pdftotext` or `pypdf`.
 
-## Примеры запросов
+## Ask in plain language
 
-- Что изменилось в условиях этого сервиса с 2018 года?
-- Когда на этой странице поменялась цена?
-- Найди удалённую статью на этом сайте.
-- Как выглядели разделы сайта в 2010 году?
-- Пройди по списку из sites.csv и собери, что у них было написано о доставке.
+- *"What changed in these terms since 2018?"*
+- *"When did this price go up?"*
+- *"Find the article they deleted."*
+- *"What was on this domain before?"*
+- *"Go through sites.csv and collect what each one said about delivery."*
 
-## Как это работает
+## Why Memento
 
-- Источники: Wayback Machine, Arquivo.pt, по запросу Common Crawl.
-- Запросы идут с вашего компьютера, лимиты архивов ваши. Скрипт ждёт между
-  запросами и не обходит ограничения.
-- Один снимок на год, в модель попадают только строки по ключевым словам.
-- Всё кэшируется в `~/.cache/memento`, пакетный запуск можно продолжить.
-- У каждой цифры должна быть цитата и ссылка на снимок.
+| | |
+|---|---|
+| **Receipts included** | Facts come with a date, a quote and a snapshot link |
+| **Easy on tokens** | Only matching lines reach the model |
+| **Cached and resumable** | Reruns cost no archive requests; long lists continue where they stopped |
+| **More than one archive** | Wayback Machine, Arquivo.pt, and Common Crawl on demand |
+| **Your machine, your limits** | Requests are paced and never bypass archive rate limits |
 
-## Ограничения
+## Commands
 
-Нет снимка не значит, что страницы не было. Сайты на JavaScript могут
-сохраниться без текста.
+The skill runs these for you; you can also run them yourself from
+`plugins/memento/skills/memento/`.
 
-Не связано с Internet Archive и с протоколом Memento (RFC 7089).
+| Command | What it does |
+|---|---|
+| `captures` | Lists the pages an archive has for a site |
+| `changes` | Shows when a page changed |
+| `compare` | Shows the difference between two years |
+| `timeline` | Reads one snapshot per year |
+| `batch` | Runs the same question over a CSV of URLs |
+| `inflation` | Fetches the consumer price index (World Bank) |
 
-## Тесты
+## Status and limits
 
-    python tests/test_memento.py
+**Early release (v0.1).** Tested against a fake archive; not yet verified on live sites.
+Bug reports are welcome in [Issues](https://github.com/maksimnovikov-cloud/memento/issues).
 
-Лицензия MIT.
+- No snapshot does not mean the page never existed.
+- Pages built with JavaScript may be saved without their text.
+
+Not affiliated with the Internet Archive or the Memento protocol (RFC 7089).
+
+## Development
+
+```bash
+python tests/test_memento.py
+```
+
+## Author
+
+**Maksim Novikov** ([@maksimnovikov-cloud](https://github.com/maksimnovikov-cloud)). MIT License.
