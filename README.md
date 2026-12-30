@@ -11,6 +11,10 @@
   <b>English</b> · <a href="README.ru.md">Русский</a>
 </p>
 
+<p align="center">
+  <img src="assets/demo.gif" alt="Animated illustration: a question about the GitHub home page and a year-by-year answer" width="90%">
+</p>
+
 ## Real example
 
 *"How did the GitHub home page change since 2012?"* A shortened, translated answer from a live run:
